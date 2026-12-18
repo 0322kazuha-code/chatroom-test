@@ -9,6 +9,9 @@
 - **테스트:** 브라우저에서 직접 풀어 보기. 각 캐릭터만 골랐을 때 그 캐릭터가 나오는지 확인
 - **배포:** `git push origin main` → Netlify 자동 배포. `netlify.toml`이 `public/` 폴더만 올린다.
   Netlify CLI 등으로 직접 배포하지 않는다.
+  - 사이트: https://chatroom-test-mr6t.netlify.app (Netlify 프로젝트 chatroom-test-mr6t, 공개)
+  - 저장소: https://github.com/0322kazuha-code/chatroom-test
+  - Netlify 새 프로젝트는 기본이 비공개(Private)라서 공유 → Public → Make public 으로 바꿨다.
 - **수익화 계획:** 공유로 방문자를 모은 뒤 광고
 
 ## 파일 구조
