@@ -49,6 +49,8 @@
             '<circle cx="49" cy="67.5" r="3.9" fill="' + INK + '"/><circle cx="73" cy="67.5" r="3.9" fill="' + INK + '"/>' +
             '<circle cx="50.4" cy="66" r="1.3" fill="#fff"/><circle cx="74.4" cy="66" r="1.3" fill="#fff"/>' +
             '<path d="M90 46q4.5 6.5 0 10q-4.5-3.5 0-10z" fill="#9fd8ff"' + S2 + "/>",
+      wink: '<path d="M42 70q6-8 12 0" fill="none"' + S + "/>" + eyeDot(72),
+      brow: eyeDot(48) + eyeDot(72) + '<path d="M41 57.5l12 3.5M79 57.5l-12 3.5" fill="none"' + S + "/>",
     };
     const mouths = {
       smile: '<path d="M55 79q5 5 10 0" fill="none"' + S + "/>",
@@ -88,6 +90,43 @@
         '<text x="108" y="20" font-size="9" font-weight="700" fill="' + INK + '" font-family="sans-serif">z</text>'],
       bolt: ["", '<path d="M98 3l-12 18h8l-6 15 16-20h-8l6-13z" fill="#ffd84a"' + S2 + "/>" +
         '<path d="M5 62h12M1 74h15M7 86h10" fill="none"' + S + "/>"],
+      camera: ["", '<rect x="49" y="80" width="9" height="6" rx="1.5" fill="#3b3a55"' + S2 + "/>" +
+        '<rect x="43" y="84" width="34" height="22" rx="4" fill="#3b3a55"' + S2 + "/>" +
+        '<circle cx="60" cy="95" r="7" fill="#bfe7ff"' + S2 + '/><circle cx="62" cy="93" r="2" fill="#fff"/>' +
+        '<circle cx="71" cy="88.5" r="1.6" fill="#ffd84a"/>' + hand(43, 97) + hand(77, 97) +
+        star(96, 30, 7, "#fff") + star(20, 40, 4, "#fff")],
+      bulb: ["", '<path d="M80 6l-3-3M104 6l3-3M76 16h-4M108 16h4" fill="none"' + S2 + "/>" +
+        '<path d="M92 4a11 11 0 0 0-6.5 20v5h13v-5A11 11 0 0 0 92 4z" fill="#ffe28a"' + S2 + "/>" +
+        '<path d="M87 33h10" fill="none"' + S2 + "/>"],
+      mic: ["", '<path d="M98 64q5 5 0 10M104 59q9 10 0 20" fill="none"' + S2 + "/>" +
+        '<g transform="rotate(-25 82 92)"><rect x="78.5" y="82" width="7" height="22" rx="3" fill="#3b3a55"' + S2 + "/></g>" +
+        '<circle cx="78" cy="78" r="8.5" fill="#c3ccd9"' + S2 + "/>" +
+        '<path d="M73 76h10M73 80h10" fill="none" stroke="' + INK + '" stroke-width="1.6" stroke-linecap="round"/>' +
+        hand(86, 96)],
+      gift: ["", '<rect x="44" y="87" width="32" height="20" rx="3" fill="#ff5a7a"' + S2 + "/>" +
+        '<path d="M60 88v19" stroke="#ffd84a" stroke-width="5"/>' +
+        '<rect x="42" y="81" width="36" height="8" rx="2" fill="#ff5a7a"' + S2 + "/>" +
+        '<path d="M60 81v8" stroke="#ffd84a" stroke-width="5"/>' +
+        '<path d="M60 81c-4-9-15-7-10 0zM60 81c4-9 15-7 10 0z" fill="#ffd84a"' + S2 + "/>" +
+        hand(44, 97) + hand(76, 97)],
+      pencil: ["", '<g transform="rotate(32 88 86)"><rect x="83" y="66" width="10" height="30" rx="2" fill="#ffd84a"' + S2 + "/>" +
+        '<path d="M83 96l5 9 5-9z" fill="#ffd9b8"' + S2 + "/>" +
+        '<rect x="83" y="62" width="10" height="6" rx="2" fill="#ff8fa3"' + S2 + "/></g>" +
+        hand(80, 94) +
+        '<text x="12" y="44" font-size="26" font-weight="900" fill="#ff5a36" font-family="sans-serif">*</text>'],
+      magnifier: ["", '<path d="M99 80l11 11" fill="none" stroke="' + INK + '" stroke-width="6" stroke-linecap="round"/>' +
+        '<circle cx="91" cy="72" r="11" fill="#dff3ff" fill-opacity=".85"' + S + "/>" +
+        '<path d="M86 67q3-3 7-2" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>' +
+        hand(84, 86)],
+      gamepad: ["", '<path d="M44 89q0-6 8-6h16q8 0 8 6l3 13q1 6-5 6-4 0-7-5H55q-3 5-7 5-6 0-5-6z" fill="#3b3a55"' + S2 + "/>" +
+        '<path d="M50 93h7M53.5 89.5v7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<circle cx="67" cy="91" r="2" fill="#ff5a36"/><circle cx="71.5" cy="95" r="2" fill="#7ee0a8"/>' +
+        hand(43, 99) + hand(77, 99) +
+        '<path d="M14 34l4 4M10 46h6M104 34l-4 4M110 46h-6" fill="none"' + S2 + "/>"],
+      question: ["", '<text x="88" y="32" font-size="32" font-weight="900" fill="#ff5a36" stroke="' + INK +
+        '" stroke-width="1.6" font-family="sans-serif">?</text>' +
+        '<text x="14" y="46" font-size="18" font-weight="900" fill="#ff5a36" stroke="' + INK +
+        '" stroke-width="1.2" font-family="sans-serif">?</text>'],
     };
     const ex = extras[face.extra] || ["", ""];
     const feet = face.shape === "ghost" ? "" :
@@ -141,7 +180,7 @@
 
   // ===== 첫 화면 =====
   $("intro-crowd").innerHTML = TYPE_KEYS.map((k, i) =>
-    '<span style="--i:' + i + '">' + typeAvatar(k, 66) + "</span>").join("");
+    '<span style="--i:' + i + '">' + typeAvatar(k, 50) + "</span>").join("");
 
   let chosenCount = 12;
   QUESTION_COUNTS.forEach((c) => {
@@ -167,10 +206,10 @@
   let lastResultKey = null;
 
   function startQuiz(n) {
-    // 질문 쌍을 무작위로 n/2개 골라서 섞는다 (쌍마다 8개 캐릭터가 한 번씩 들어 있음)
-    const pairs = shuffle(QUESTION_PAIRS).slice(0, n / 2);
+    // 질문 묶음을 무작위로 n/4개 골라서 섞는다 (묶음마다 16명의 캐릭터가 한 번씩 들어 있음)
+    const sets = shuffle(QUESTION_SETS).slice(0, n / 4);
     questions = [];
-    pairs.forEach((p) => shuffle(p).forEach((q) => questions.push({ q: q.q, a: shuffle(q.a) })));
+    sets.forEach((set) => shuffle(set).forEach((q) => questions.push({ q: q.q, a: shuffle(q.a) })));
     answers = [];
     log = [];
     qStart = [];
@@ -381,7 +420,8 @@
 
   function renderBars(score, ranking) {
     const n = answers.length;
-    $("score-bars").innerHTML = ranking.map((k) => {
+    // 16명 전부 보여 주면 길어서 상위 5명만
+    $("score-bars").innerHTML = ranking.slice(0, 5).map((k) => {
       const t = TYPES[k];
       const pct = Math.round(score[k] / n * 100);
       return '<div class="bar-row">' + typeAvatar(k, 32) + "<span>" + esc(t.name) + "</span>" +

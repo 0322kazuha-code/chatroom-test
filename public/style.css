@@ -96,12 +96,13 @@ button { font-family: var(--body); color: var(--ink); cursor: pointer; }
   transform: rotate(-3deg);
 }
 
-.crowd { display: flex; justify-content: center; flex-wrap: wrap; margin: 6px -6px 10px; }
+.crowd { display: grid; grid-template-columns: repeat(8, 1fr); max-width: 360px; margin: 6px auto 10px; }
 .crowd span {
-  margin: 0 -7px;
+  margin: -3px -2px;
   animation: hop 2.4s ease-in-out infinite;
   animation-delay: calc(var(--i) * 0.15s);
 }
+.crowd svg { display: block; width: 100%; height: auto; }
 .crowd span:nth-child(odd) { transform: rotate(-6deg); }
 .crowd span:nth-child(even) { transform: rotate(5deg); }
 
