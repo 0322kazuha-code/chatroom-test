@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>단톡방 캐릭터 테스트 - 단톡방에서 나는 어떤 캐릭터?</title>
+  <meta name="description" content="읽씹 장인? 이모티콘 폭격기? 새벽 감성 시인? 친구들과 단톡하듯 답하면 단톡방 속 내 캐릭터가 나와요.">
+  <meta property="og:title" content="단톡방 캐릭터 테스트">
+  <meta property="og:description" content="단톡방에서 나는 어떤 캐릭터일까? 친구들이랑 같이 해 보세요.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f4efe6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <div class="app">
+
+    <!-- 첫 화면: 초대장 -->
+    <section id="intro" class="screen">
+      <div class="intro-top">
+        <span class="logo">단톡방 캐릭터 테스트</span>
+      </div>
+
+      <div class="invite">
+        <div class="invite-tag">INVITATION</div>
+        <div id="intro-crowd" class="crowd" aria-hidden="true"></div>
+        <h1>단톡방에서<br><span class="hl">나는 어떤</span> 캐릭터?</h1>
+        <p class="invite-sub">친구 셋이랑 단톡하듯 답하다 보면<br>8가지 캐릭터 중 하나가 정해져요.</p>
+        <div class="sys-pill">'나'님이 테스트방에 초대되었습니다</div>
+      </div>
+
+      <div class="count-pick">
+        <p class="label">질문 몇 개 할래요?</p>
+        <div id="count-buttons" class="count-buttons" role="radiogroup"></div>
+        <button type="button" id="enter-btn" class="btn btn-accent btn-big">테스트방 입장하기</button>
+      </div>
+
+      <button type="button" class="text-link" data-show-all>캐릭터 도감 먼저 보기 →</button>
+      <p class="foot">재미로 보는 테스트예요. 실제 성격과 다를 수 있어요.</p>
+    </section>
+
+    <!-- 질문 화면: 단톡방 -->
+    <section id="quiz" class="screen chat-screen hidden">
+      <header class="chat-head">
+        <button type="button" id="back-btn" class="icon-btn" aria-label="이전 질문">‹</button>
+        <div class="chat-title">
+          <strong>단톡방 캐릭터 테스트</strong>
+          <span>4</span>
+        </div>
+        <span id="progress-text" class="progress-text"></span>
+      </header>
+      <div class="progress"><div id="progress-bar"></div></div>
+
+      <div id="chat-body" class="chat-body"></div>
+
+      <div id="tray" class="tray">
+        <p class="tray-label">답장 고르기</p>
+        <div id="answers" class="answers"></div>
+      </div>
+    </section>
+
+    <!-- 결과 화면 -->
+    <section id="result" class="screen hidden">
+      <div class="intro-top">
+        <span class="logo">단톡방 캐릭터 테스트</span>
+      </div>
+
+      <div id="result-card"></div>
+
+      <div id="my-actions">
+        <div class="panel">
+          <h3>내 단톡방 성향 분포</h3>
+          <div id="score-bars"></div>
+        </div>
+        <div class="actions">
+          <button type="button" id="share-btn" class="btn btn-accent">친구한테 보내기</button>
+          <button type="button" id="retry-btn" class="btn">다시 하기</button>
+        </div>
+        <p class="share-msg" id="share-msg"></p>
+      </div>
+
+      <div id="friend-actions" class="hidden">
+        <button type="button" id="try-btn" class="btn btn-accent btn-big">나도 해 보기</button>
+      </div>
+
+      <button type="button" class="text-link" data-show-all>캐릭터 도감 보기 →</button>
+      <p class="foot">재미로 보는 테스트예요. 실제 성격과 다를 수 있어요.</p>
+    </section>
+
+    <!-- 캐릭터 도감 -->
+    <section id="all" class="screen hidden">
+      <div class="intro-top">
+        <button type="button" id="all-back" class="icon-btn" aria-label="처음으로">‹</button>
+        <span class="logo">캐릭터 도감</span>
+      </div>
+      <p class="all-sub">8명의 단톡방 캐릭터. 눌러서 자세히 보기</p>
+      <div id="all-grid" class="all-grid"></div>
+    </section>
+
+  </div>
+
+  <!-- 파일을 고치면 ?v= 숫자를 올려야 방문자 브라우저가 새 파일을 받는다 -->
+  <script src="data.js?v=4"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>
