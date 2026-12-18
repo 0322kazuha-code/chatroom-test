@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<!-- 링크 미리보기 이미지(og.png, 1200x630) 디자인 페이지. 배포되지 않는다.
+     캐릭터 그림은 실제 사이트(public/index.html)에서 그대로 가져온다.
+     이미지로 저장하는 방법은 tools/make-og.ps1 참고 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #1d1b2f; --paper: #f4efe6; --card: #fffdf8; --accent: #ff5a36; }
+  html, body { margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; }
+  .og {
+    position: relative; width: 1200px; height: 630px; box-sizing: border-box;
+    padding: 58px 64px;
+    background-color: var(--paper);
+    background-image: radial-gradient(rgba(29, 27, 47, 0.1) 1.6px, transparent 1.6px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font-family: "Gowun Dodum", "Malgun Gothic", sans-serif;
+  }
+  .left { position: absolute; left: 70px; top: 56px; width: 600px; }
+  .tag {
+    display: inline-block; padding: 8px 18px; border-radius: 999px;
+    background: var(--ink); color: #fff; font-size: 24px; font-weight: 700;
+    letter-spacing: 0.5px; transform: rotate(-2deg);
+  }
+  h1 {
+    margin: 26px 0 0; font-family: "Black Han Sans", "Malgun Gothic", sans-serif;
+    font-weight: 400; font-size: 100px; line-height: 1.1; letter-spacing: -1px;
+  }
+  .hl { background: linear-gradient(transparent 60%, #ffd84a 60%); padding: 0 4px; }
+  .cta {
+    position: absolute; left: 70px; bottom: 54px;
+    padding: 16px 30px; border: 4px solid var(--ink); border-radius: 18px;
+    background: var(--accent); color: #fff; box-shadow: 6px 6px 0 var(--ink);
+    font-family: "Black Han Sans", "Malgun Gothic", sans-serif; font-size: 36px;
+  }
+  .room {
+    position: absolute; right: 70px; top: 40px; width: 450px;
+    border: 5px solid var(--ink); border-radius: 30px; background: var(--card);
+    box-shadow: 10px 10px 0 var(--ink); transform: rotate(2deg); overflow: hidden;
+  }
+  .room-head {
+    display: flex; align-items: center; gap: 10px; padding: 14px 22px;
+    border-bottom: 5px solid var(--ink); background: #cfd9e4;
+    font-family: "Black Han Sans", "Malgun Gothic", sans-serif; font-size: 28px;
+  }
+  .room-head b { font-weight: 400; color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px 0; padding: 16px 14px 20px; }
+  .grid span { display: block; }
+  .grid svg { display: block; width: 100px; height: 100px; margin: 0 auto; }
+  .grid span:nth-child(odd) { transform: rotate(-5deg); }
+  .grid span:nth-child(even) { transform: rotate(4deg); }
+</style>
+</head>
+<body>
+  <div class="og">
+    <div class="left">
+      <span class="tag">16가지 단톡방 캐릭터 테스트</span>
+      <h1>단톡방에서<br>나는 <span class="hl">어떤</span><br>캐릭터?</h1>
+    </div>
+    <div class="cta">테스트 하러 가기 →</div>
+    <div class="room">
+      <div class="room-head">단톡방 <b>16</b></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+  <!-- 실제 사이트를 몰래 열어서 캐릭터 그림만 복사해 온다 -->
+  <iframe id="src" src="/public/index.html" style="position:absolute;left:-9999px;width:400px;height:800px"></iframe>
+  <script>
+    document.getElementById("src").addEventListener("load", (e) => {
+      const svgs = e.target.contentDocument.querySelectorAll("#intro-crowd svg");
+      document.getElementById("grid").innerHTML = [...svgs].map((s) => "<span>" + s.outerHTML + "</span>").join("");
+      e.target.remove();
+      document.fonts.ready.then(() => { document.body.dataset.ready = "1"; });
+    });
+  </script>
+</body>
+</html>

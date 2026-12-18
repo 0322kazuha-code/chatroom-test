@@ -21,6 +21,10 @@
   - `app.js` — 화면 전환, 점수 계산, 캐릭터 그림, 공유
   - `index.html`, `style.css` — 화면
 - `netlify.toml` — 배포 설정 (publish = public)
+- `tools/og.html` — 링크 미리보기 이미지(`public/og.png`, 1200x630) 디자인 페이지. 배포되지 않음
+  - 캐릭터 그림은 실제 사이트에서 그대로 가져온다. 캐릭터를 바꾸면 이미지도 다시 만든다.
+  - 다시 만들기: `.claude/launch.json`의 `chatroom-og`(8083) 서버를 켜고, Edge 헤드리스로 찍는다
+    `msedge --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=8000 --screenshot=<public/og.png 절대경로> http://127.0.0.1:8083/tools/og.html`
 - `CLAUDE.md` — 이 안내서 (배포되지 않음)
 
 ## 디자인
@@ -40,6 +44,7 @@
 - 질문 수 선택지(QUESTION_COUNTS)는 4의 배수여야 하고 16 이하여야 한다 (묶음이 4개).
 - 캐릭터를 추가하면 질문 묶음도 다시 짜야 한다. 결과 화면 막대는 상위 5명만 보여 준다.
 - 결과는 가장 많이 고른 캐릭터. 동점이면 더 나중에 고른 캐릭터.
+- `index.html`의 og:url, og:image는 절대 주소다. 사이트 주소를 바꾸면 여기도 같이 바꾼다.
 - 공유 링크는 `?r=캐릭터키` 형식. 들어오면 "친구의 결과"와 "나도 테스트하기"가 보인다.
 - 카카오톡 로고나 색 등 다른 회사 브랜드를 흉내 내지 않는다.
 
@@ -47,4 +52,3 @@
 
 - 결과 캐릭터 그림 (ChatGPT 앱으로 만들어 넣기)
 - 결과 카드 이미지 저장 (인스타 스토리 공유용)
-- 링크 미리보기 이미지 (og:image)
