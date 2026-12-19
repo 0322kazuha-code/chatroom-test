@@ -23,7 +23,7 @@
   - `index.html`, `style.css` — 화면
   - `type/`, `about.html`, `sitemap.xml`, `robots.txt` — build.py 가 만든다. 직접 고치지 않는다
 - `tools/articles.py` — 캐릭터 16명 소개 글 원본
-- `tools/build.py` — 위 파일들을 만든다. 문의 이메일은 `CONTACT`에 적는다(비어 있으면 문의 칸이 안 나옴)
+- `tools/build.py` — 위 파일들을 만든다. 의견 보내기 칸은 Netlify Forms를 쓴다(Netlify 프로젝트의 Forms에서 form detection을 켜야 동작. 개인 이메일은 공개하지 않기로 함)
 - `netlify.toml` — 배포 설정 (publish = public)
 - `tools/og.html` — 링크 미리보기 이미지(`public/og.png`, 1200x630) 디자인 페이지. 배포되지 않음
   - 캐릭터 그림은 실제 사이트에서 그대로 가져온다. 캐릭터를 바꾸면 이미지도 다시 만든다.

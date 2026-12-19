@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=9">
+  <link rel="stylesheet" href="/style.css?v=10">
 </head>
 <body>
   <header class="site-head"><a class="logo" href="/">단톡방 캐릭터 테스트</a><nav><a href="/type/">캐릭터 도감</a><a href="/about.html">사이트 소개</a></nav></header>
@@ -23,7 +23,16 @@
     <h1>사이트 소개</h1>
     <section><h2>어떤 사이트인가요?</h2><p>단톡방에서 내가 어떤 사람인지 재미로 알아보는 테스트예요. 개인이 만들어 운영하고 있어요. 질문과 캐릭터, 소개 글은 이 사이트를 위해 새로 만들었어요.</p></section>
     <section><h2>결과는 어떻게 정해지나요?</h2><p>질문의 보기마다 캐릭터가 하나씩 연결돼 있고, 가장 많이 고른 캐릭터가 결과로 나와요. 같은 수로 골랐다면 더 나중에 고른 쪽이 나와요. 질문 수를 8개, 12개, 16개 중 무엇으로 골라도 캐릭터 16명이 같은 횟수로 나오게 만들었어요.</p><p>심리학 검사가 아니라 놀이예요. 실제 성격을 판단하는 데 쓰지 말아 주세요.</p></section>
-    <section><h2>개인정보 안내</h2><ul><li>회원 가입이 없고 이름, 나이, 연락처를 묻지 않아요.</li><li>고른 답은 화면을 닫으면 사라지고, 사이트 운영자에게 보내지지 않아요.</li><li>결과 링크에는 캐릭터 이름을 나타내는 영어 단어 하나만 들어가요.</li><li>사이트는 Netlify에서 운영되고 글꼴은 구글 폰트에서 불러와요. 이때 접속에 필요한 IP 주소와 브라우저 정보가 두 회사로 전달될 수 있어요.</li></ul><p>광고나 방문자 통계를 새로 붙이면 이 안내를 먼저 고칠게요.</p></section>
+    <section><h2>개인정보 안내</h2><ul><li>회원 가입이 없고 이름, 나이, 연락처를 묻지 않아요.</li><li>테스트에서 고른 답은 화면을 닫으면 사라지고, 사이트 운영자에게 보내지지 않아요.</li><li>결과 링크에는 캐릭터 이름을 나타내는 영어 단어 하나만 들어가요.</li><li>의견 보내기에 쓴 글은 IP 주소 같은 접속 정보와 함께 Netlify에 저장되고, 운영자가 읽고 사이트를 고치는 데만 써요.</li><li>사이트는 Netlify에서 운영되고 글꼴은 구글 폰트에서 불러와요. 이때 접속에 필요한 IP 주소와 브라우저 정보가 두 회사로 전달될 수 있어요.</li></ul><p>광고나 방문자 통계를 새로 붙이면 이 안내를 먼저 고칠게요.</p></section>
+    <section id="feedback"><h2>의견 보내기</h2><p>틀린 내용, 불편한 점, 새 캐릭터 아이디어를 들려주세요. 답장은 드리지 못하니 이름이나 연락처 같은 개인정보는 적지 말아 주세요.</p>
+      <form class="feedback" name="feedback" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="website">
+        <input type="hidden" name="form-name" value="feedback">
+        <p hidden><label>비워 두세요 <input name="website" tabindex="-1" autocomplete="off"></label></p>
+        <label for="message">하고 싶은 말</label>
+        <textarea id="message" name="message" rows="5" maxlength="1000" required></textarea>
+        <button type="submit" class="btn btn-accent">의견 보내기</button>
+      </form>
+    </section>
   </main>
 </body>
 </html>

@@ -8,7 +8,6 @@ from pathlib import Path
 from articles import ARTICLES
 
 SITE = "https://chatroom-test-mr6t.netlify.app"
-CONTACT = ""  # 사이트용 이메일. 정해지면 여기에 적는다. 비어 있으면 문의 칸이 나오지 않는다.
 PUB = Path(__file__).resolve().parent.parent / "public"
 
 
@@ -73,14 +72,14 @@ def article(key, T):
         f'<div class="pair{cls}"><a href="/type/{t[k]}/"><span data-avatar="{t[k]}" data-size="76"></span><b>{e(T[t[k]]["name"])}</b></a><p><strong>{label}</strong> {e(a[k])}</p></div>'
         for k, label, cls in (("best", "잘 맞는 친구", ""), ("worst", "부딪히기 쉬운 친구", " bad")))
     page(f"type/{key}/", f"{t['name']} 특징과 잘 지내는 법 - 단톡방 캐릭터", a["desc"], f"""  <main class="story" style="--c:{t['color']}">
-    <div class="read-top">
+    <div class="story-top">
       <span data-avatar="{key}" data-size="150"></span>
       <div><span class="rcard-no">No.{i + 1:02d}</span><h1>{e(t['name'])}</h1><p class="tagline">{e(t['tagline'])}</p></div>
     </div>
     <section class="known"><h2>이런 모습, 본 적 있죠?</h2>{block([x if x[-1] in '.!?' else x + '.' for x in t['traits']])}</section>
 {sections}
     <section><h2>누구와 잘 맞을까요?</h2>{match}</section>
-    <aside class="read-cta"><p>나는 단톡방에서 어떤 캐릭터일까요?</p><a class="btn btn-accent" href="/">테스트하러 가기</a></aside>
+    <aside class="story-cta"><p>나는 단톡방에서 어떤 캐릭터일까요?</p><a class="btn btn-accent" href="/">테스트하러 가기</a></aside>
     <nav class="pager"><a href="/type/{prev}/">← {e(T[prev]['name'])}</a><a href="/type/{nxt}/">{e(T[nxt]['name'])} →</a></nav>
     <p class="foot">재미로 읽는 글이에요. 사람은 누구나 여러 모습을 조금씩 갖고 있어요.</p>
   </main>""")
@@ -98,15 +97,29 @@ def main():
     <h1>단톡방 캐릭터 도감</h1>
     <p>단톡방을 가만히 보면 사람마다 맡은 자리가 있어요. 약속을 정하는 사람, 웃어 주는 사람, 다 읽고도 말이 없는 사람. 캐릭터를 누르면 왜 그러는지, 어떻게 하면 서로 편해지는지 읽을 수 있어요.</p>
     <div class="all-grid">{cards}</div>
-    <aside class="read-cta"><p>나는 어디에 있을까요?</p><a class="btn btn-accent" href="/">테스트하러 가기</a></aside>
+    <aside class="story-cta"><p>나는 어디에 있을까요?</p><a class="btn btn-accent" href="/">테스트하러 가기</a></aside>
   </main>""")
 
-    contact = f'\n    <section><h2>문의</h2><p>틀린 내용이나 불편한 점은 <a href="mailto:{e(CONTACT)}">{e(CONTACT)}</a>로 알려 주세요.</p></section>' if CONTACT else ""
     page("about.html", "사이트 소개와 개인정보 안내 - 단톡방 캐릭터 테스트", "단톡방 캐릭터 테스트가 어떤 사이트인지, 결과는 어떻게 정해지는지, 어떤 정보가 오가는지 알려 드려요.", f"""  <main class="story">
     <h1>사이트 소개</h1>
     <section><h2>어떤 사이트인가요?</h2><p>단톡방에서 내가 어떤 사람인지 재미로 알아보는 테스트예요. 개인이 만들어 운영하고 있어요. 질문과 캐릭터, 소개 글은 이 사이트를 위해 새로 만들었어요.</p></section>
     <section><h2>결과는 어떻게 정해지나요?</h2><p>질문의 보기마다 캐릭터가 하나씩 연결돼 있고, 가장 많이 고른 캐릭터가 결과로 나와요. 같은 수로 골랐다면 더 나중에 고른 쪽이 나와요. 질문 수를 8개, 12개, 16개 중 무엇으로 골라도 캐릭터 16명이 같은 횟수로 나오게 만들었어요.</p><p>심리학 검사가 아니라 놀이예요. 실제 성격을 판단하는 데 쓰지 말아 주세요.</p></section>
-    <section><h2>개인정보 안내</h2><ul><li>회원 가입이 없고 이름, 나이, 연락처를 묻지 않아요.</li><li>고른 답은 화면을 닫으면 사라지고, 사이트 운영자에게 보내지지 않아요.</li><li>결과 링크에는 캐릭터 이름을 나타내는 영어 단어 하나만 들어가요.</li><li>사이트는 Netlify에서 운영되고 글꼴은 구글 폰트에서 불러와요. 이때 접속에 필요한 IP 주소와 브라우저 정보가 두 회사로 전달될 수 있어요.</li></ul><p>광고나 방문자 통계를 새로 붙이면 이 안내를 먼저 고칠게요.</p></section>{contact}
+    <section><h2>개인정보 안내</h2><ul><li>회원 가입이 없고 이름, 나이, 연락처를 묻지 않아요.</li><li>테스트에서 고른 답은 화면을 닫으면 사라지고, 사이트 운영자에게 보내지지 않아요.</li><li>결과 링크에는 캐릭터 이름을 나타내는 영어 단어 하나만 들어가요.</li><li>의견 보내기에 쓴 글은 IP 주소 같은 접속 정보와 함께 Netlify에 저장되고, 운영자가 읽고 사이트를 고치는 데만 써요.</li><li>사이트는 Netlify에서 운영되고 글꼴은 구글 폰트에서 불러와요. 이때 접속에 필요한 IP 주소와 브라우저 정보가 두 회사로 전달될 수 있어요.</li></ul><p>광고나 방문자 통계를 새로 붙이면 이 안내를 먼저 고칠게요.</p></section>
+    <section id="feedback"><h2>의견 보내기</h2><p>틀린 내용, 불편한 점, 새 캐릭터 아이디어를 들려주세요. 답장은 드리지 못하니 이름이나 연락처 같은 개인정보는 적지 말아 주세요.</p>
+      <form class="feedback" name="feedback" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="website">
+        <input type="hidden" name="form-name" value="feedback">
+        <p hidden><label>비워 두세요 <input name="website" tabindex="-1" autocomplete="off"></label></p>
+        <label for="message">하고 싶은 말</label>
+        <textarea id="message" name="message" rows="5" maxlength="1000" required></textarea>
+        <button type="submit" class="btn btn-accent">의견 보내기</button>
+      </form>
+    </section>
+  </main>""", avatars=False)
+
+    page("thanks.html", "의견을 잘 받았어요 - 단톡방 캐릭터 테스트", "의견을 보내 주셔서 고마워요.", """  <main class="story">
+    <h1>잘 받았어요!</h1>
+    <p>보내 주신 의견은 꼼꼼히 읽어 볼게요. 고마워요.</p>
+    <aside class="story-cta"><a class="btn btn-accent" href="/">테스트로 돌아가기</a></aside>
   </main>""", avatars=False)
 
     paths = ["", "type/", *(f"type/{k}/" for k in T), "about.html"]
