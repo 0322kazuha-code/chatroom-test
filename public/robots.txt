@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chatroom-test-mr6t.netlify.app/sitemap.xml

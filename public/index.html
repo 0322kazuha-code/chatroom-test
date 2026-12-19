@@ -15,10 +15,11 @@
   <meta property="og:image:alt" content="단톡방에서 나는 어떤 캐릭터? 16가지 단톡방 캐릭터 테스트">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f4efe6">
+  <link rel="canonical" href="https://chatroom-test-mr6t.netlify.app/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <div class="app">
@@ -43,8 +44,8 @@
         <button type="button" id="enter-btn" class="btn btn-accent btn-big">테스트방 입장하기</button>
       </div>
 
-      <button type="button" class="text-link" data-show-all>캐릭터 도감 먼저 보기 →</button>
-      <p class="foot">재미로 보는 테스트예요. 실제 성격과 다를 수 있어요.</p>
+      <a class="text-link" href="/type/">캐릭터 16명 도감 먼저 보기 →</a>
+      <p class="foot">재미로 보는 테스트예요. 실제 성격과 다를 수 있어요.<br><a href="/about.html">사이트 소개와 개인정보 안내</a></p>
     </section>
 
     <!-- 질문 화면: 단톡방 -->
@@ -91,24 +92,16 @@
         <button type="button" id="try-btn" class="btn btn-accent btn-big">나도 해 보기</button>
       </div>
 
-      <button type="button" class="text-link" data-show-all>캐릭터 도감 보기 →</button>
-      <p class="foot">재미로 보는 테스트예요. 실제 성격과 다를 수 있어요.</p>
-    </section>
-
-    <!-- 캐릭터 도감 -->
-    <section id="all" class="screen hidden">
-      <div class="intro-top">
-        <button type="button" id="all-back" class="icon-btn" aria-label="처음으로">‹</button>
-        <span class="logo">캐릭터 도감</span>
-      </div>
-      <p class="all-sub">16명의 단톡방 캐릭터. 눌러서 자세히 보기</p>
-      <div id="all-grid" class="all-grid"></div>
+      <a class="text-link" id="read-more" href="/type/"></a>
+      <a class="text-link" href="/type/">캐릭터 16명 도감 보기 →</a>
+      <p class="foot">재미로 보는 테스트예요. 실제 성격과 다를 수 있어요.<br><a href="/about.html">사이트 소개와 개인정보 안내</a></p>
     </section>
 
   </div>
 
   <!-- 파일을 고치면 ?v= 숫자를 올려야 방문자 브라우저가 새 파일을 받는다 -->
-  <script src="data.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="avatar.js?v=7"></script>
+  <script src="data.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
