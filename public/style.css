@@ -424,3 +424,9 @@ a.dex { color: inherit; text-decoration: none; }
 .pager a { color: inherit; }
 @media (min-width: 600px) { .story .all-grid { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 420px) { .read-top { padding: 14px; gap: 10px; } .read-top svg { width: 110px; height: 110px; } .pair { align-items: flex-start; padding: 12px; gap: 12px; } .pair a { width: 84px; } }
+
+/* Netlify 표시(오른쪽 아래)가 답장 버튼과 글 끝을 가리지 않게 자리를 비운다 */
+@media (max-width: 860px) {
+  body:has(#nl-badge-frame) .tray { padding-bottom: 72px; max-height: 55%; }
+  body:has(#nl-badge-frame) .screen:not(.chat-screen), body:has(#nl-badge-frame) .story { padding-bottom: 84px; }
+}
